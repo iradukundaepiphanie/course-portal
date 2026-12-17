@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: course-portal-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install && npx prisma generate && npx prisma db push
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        sync: false          # set manually in Render dashboard
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false          # set to your Vercel frontend URL
+      - key: NODE_ENV
+        value: production
