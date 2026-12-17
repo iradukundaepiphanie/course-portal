@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables — never commit secrets
+.env
+backend/.env
+
+# Build output
+dist/
+build/
+frontend/dist/
+
+# Uploads (user files, not tracked in git)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/settings.json
+
+# Prisma generated client binary
+backend/node_modules/.prisma/

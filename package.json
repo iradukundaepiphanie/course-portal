@@ -1,0 +1,12 @@
+{
+  "name": "course-portal",
+  "version": "1.0.0",
+  "description": "BIT L4 Client-Server Project — Course Material Sharing Portal",
+  "scripts": {
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "setup": "cd backend && npm run setup"
+  },
+  "private": true
+}

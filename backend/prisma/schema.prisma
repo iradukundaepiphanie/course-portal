@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  LECTURER
+}
+
+model User {
+  id          Int          @id @default(autoincrement())
+  name        String
+  email       String       @unique
+  password    String
+  role        Role
+  createdAt   DateTime     @default(now())
+  courses     Course[]
+  enrollments Enrollment[]
+  materials   Material[]
+}
+
+model Course {
+  id          Int          @id @default(autoincrement())
+  code        String       @unique
+  title       String
+  description String       @db.Text
+  lecturerId  Int
+  lecturer    User         @relation(fields: [lecturerId], references: [id], onDelete: Cascade)
+  createdAt   DateTime     @default(now())
+  enrollments Enrollment[]
+  materials   Material[]
+}
+
+model Enrollment {
+  userId    Int
+  courseId  Int
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@id([userId, courseId])
+}
+
+model Material {
+  id           Int      @id @default(autoincrement())
+  title        String
+  description  String?  @db.Text
+  filename     String
+  originalName String
+  mimetype     String
+  size         Int
+  downloads    Int      @default(0)
+  courseId     Int
+  uploaderId   Int
+  course       Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  uploader     User     @relation(fields: [uploaderId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+}
